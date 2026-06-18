@@ -1,0 +1,259 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    #f5f3ff,
+    #eef2ff,
+    #fdf4ff
+  );
+  min-height: 100vh;
+}
+
+
+
+/* APP */
+.app {
+  max-width: 1400px;
+  margin: auto;
+  padding-top: 80px; /* VERY IMPORTANT */
+}
+
+/* HEADER */
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+  color: white;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.icon svg {
+  font-size: 38px;
+  color: #fbbf24;
+}
+
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* CARD DESIGN */
+.form-box,
+.output-screen {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 24px;
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.08);
+  padding: 30px;
+}
+
+.form-box{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FORM */
+.form-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #1e293b;
+}
+
+textarea {
+  width: 100%;
+  min-height: 180px;
+  resize: none;
+  border-radius: 16px;
+  border: 2px solid #7fbbe7;
+  padding: 16px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+textarea:focus {
+  border-color: #688ced;
+  box-shadow: 0 0 0 5px rgba(124,58,237,0.1);
+}
+
+.form-box p {
+  color: #64748b;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  border: none;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+
+  background: linear-gradient(90deg, #0ea5e9, #06b6d4);
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(124,58,237,0.35);
+}
+
+/* OUTPUT PANEL */
+.output-screen {
+  min-height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.output-screen p {
+  color: #64748b;
+}
+
+.recipe-box {
+  animation: fadeIn 0.4s ease;
+  justify-content: center;
+  align-items: center;display: flex;
+  flex-direction: column;
+}
+
+/* Markdown Styling */
+
+.recipe-box h1,
+.recipe-box h2,
+.recipe-box h3 {
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.recipe-box ul,
+.recipe-box ol {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.recipe-box li {
+  margin-bottom: 8px;
+}
+
+.recipe-box p {
+  line-height: 1.8;
+}
+
+.recipe-box strong {
+  color: #7c3aed;
+}
+
+/* Loading */
+.loading {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .output-screen {
+    min-height: auto;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .form-box,
+  .output-screen {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  textarea {
+    min-height: 140px;
+  }
+
+  button {
+    padding: 14px;
+  }
+}
